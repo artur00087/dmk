@@ -1,0 +1,12 @@
+node_modules
+.wrangler
+.dev.vars
+worker.js
+wrangler.jsonc
+package.json
+package-lock.json
+bun.lock
+bun.lockb
+README.md
+.gitignore
+.assetsignore
