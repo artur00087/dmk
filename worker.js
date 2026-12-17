@@ -90,6 +90,11 @@ async function api(request, env, url) {
     return new Response(raw || '{}', { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
   }
 
+  // Диагностика настройки: показывает только «да/нет», без значений.
+  if (route === 'status' && method === 'GET') {
+    return json({ password_set: !!env.ADMIN_PASSWORD, kv_bound: !!env.DMK_KV });
+  }
+
   if (method !== 'GET') {
     const origin = request.headers.get('origin');
     if (origin && new URL(origin).host !== url.host) return json({ error: 'forbidden' }, 403);
