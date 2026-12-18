@@ -159,6 +159,17 @@ header{top:var(--nh,0px)}html{scroll-padding-top:calc(var(--h) + var(--nh,0px) +
 .lgb{background:#fff;color:var(--g);width:min(420px,100%);padding:26px 24px;border-top:6px solid var(--y);display:grid;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}.lgb h3{font-size:24px}.lgb .hint2{margin:0}
 .lgb input{width:100%;min-height:48px;border:1px solid #c5cacf;padding:10px 14px;font:inherit;background:#fafafa;border-radius:0}.lgb input[hidden]{display:none}.lgb input:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(245,196,0,.55);background:#fff}
 #lgm{margin:0;min-height:20px;font-size:14px;font-weight:700;color:#a1151a}.lgr{display:flex;gap:10px;justify-content:flex-end}.lgr .btn[hidden]{display:none}
+.deliv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.deliv button{min-height:42px;border:1px solid #c5cacf;background:#fafafa;color:var(--g);font:600 14px Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}.deliv button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+#msg.ok{color:#17622a;font-weight:600}#msg.err{color:#a1151a;font-weight:600}
+.os{padding:44px 24px;text-align:center;display:grid;gap:12px;align-content:center;flex:1;background:#fff}.os[hidden]{display:none}.os-ic{width:56px;height:56px;border-radius:50%;background:#dff3e2;color:#17622a;display:grid;place-items:center;margin:0 auto}.os-ic svg{width:30px;height:30px}.os h4{font:600 26px Oswald,sans-serif;text-transform:uppercase;margin:0}.os-id{display:inline-block;margin:2px auto;padding:6px 14px;background:var(--l);border-left:4px solid var(--y);font:700 15px Manrope,sans-serif}.os p{margin:0;color:var(--m);font-size:15px;line-height:1.5}
+.adm-tabs .obdg{display:inline-block;margin-left:6px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#c4161c;color:#fff;font:700 12px/20px Manrope,sans-serif;vertical-align:middle}.adm-tabs .obdg[hidden]{display:none}
+.obanner{padding:12px 16px;border-left:4px solid #7a5a00;background:#fff7db;color:#4f3a00;font-size:14px;line-height:1.45;margin-bottom:14px}.obanner.ok{border-color:#17622a;background:#eaf7ec;color:#124c20}.otools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.oc{background:#fff;border:1px solid #dfe2e5;border-left:4px solid var(--y);padding:16px;margin-top:12px;display:grid;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.04)}.oc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.oc-h b{font:700 16px Manrope,sans-serif}.oc-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--m)}
+.ost{display:inline-block;font:700 12px/1 Manrope,sans-serif;padding:5px 10px;border-radius:10px}.ost-new{background:#fff0c2;color:#7a5a00}.ost-done{background:#dff3e2;color:#17622a}.ost-cancel{background:#fbdada;color:#a1151a}.omail{font-size:12.5px;font-weight:600;color:#17622a}.omail.no{color:#8a3b00}
+.oc-cl{display:grid;gap:4px;font-size:14.5px;line-height:1.45}.oc-cl a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.oitems{margin:0;padding:10px 12px;background:#f8f9fa;border:1px solid #e7e9ec;list-style:none;display:grid;gap:6px;font-size:14px}.oitems li{display:flex;justify-content:space-between;gap:10px}.otot{font:700 16px Manrope,sans-serif;text-align:right}
+.oact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.oact .btn{min-height:38px;padding:0 14px;font-size:13px}.oact .odel{margin-left:auto;min-height:38px;padding:0 14px;border:2px solid #c4161c;background:#fff;color:#c4161c;font-weight:700;font-size:13px;cursor:pointer}.oact .odel:hover{background:#c4161c;color:#fff}
 </style></head><body>
 <div class="notice" id="nt" role="alert" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span id="ntx"></span></div><header><div class="w bar"><a class="brand" href="#top" aria-label="ДМК — на главную"><img src="/logo-monogram.webp" width="260" height="215" alt=""><span><b>ДМК</b><small>Донецкая Металлургическая Компания</small></span></a>
 <a class="tel" href="tel:+79287784638">+7 (928) 778-46-38</a>
@@ -188,18 +199,19 @@ header{top:var(--nh,0px)}html{scroll-padding-top:calc(var(--h) + var(--nh,0px) +
 <div class="mapbox"><iframe title="Карта: металлобаза ДМК" loading="lazy" src="https://yandex.ru/map-widget/v1/?z=12&amp;ol=biz&amp;oid=173408191197"></iframe><p><a href="https://yandex.ru/maps/org/173408191197" target="_blank" rel="noopener">Открыть на Яндекс.Картах: маршрут и отзывы</a></p></div></div></section></main>
 <footer><div class="w"><span><b style="color:#fff">Донецкая Металлургическая Компания</b><br>ИП Никоноров М.А. · ИНН 614550203396 · ОГРНИП 318619600101240</span><span><a href="tel:+79287784638">+7 (928) 778-46-38</a><br><a href="tel:+79054308282">+7 (905) 430-82-82</a></span><span><a href="mailto:dmk.nikonorov@yandex.ru">dmk.nikonorov@yandex.ru</a><br>© 2026 ДМК</span></div><div class="w alw"><button type="button" class="alink" id="aopen">Админ-панель</button></div></footer>
 <div class="ov" id="ov"></div>
-<aside class="drawer" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true"><div class="dh"><h3 id="dt">Корзина <em id="dn"></em></h3><button type="button" id="dx" aria-label="Закрыть корзину">×</button></div><div class="dl" id="cl"></div>
-<form class="df" id="of" novalidate><div id="ct"></div><div class="two"><input id="fn" placeholder="Ваше имя" autocomplete="name" aria-label="Имя"><input id="fp" type="tel" placeholder="Телефон *" autocomplete="tel" aria-label="Телефон" required></div><textarea id="fc" rows="2" placeholder="Комментарий: доставка или самовывоз" aria-label="Комментарий"></textarea>
-<p id="msg" role="status"></p><button class="btn send" type="button" id="wa">Отправить в WhatsApp</button><div class="alt"><button class="btn" type="button" id="tg">Telegram</button><button class="btn" type="button" id="ml">Почта</button><button class="btn" type="button" id="cp">Копировать</button></div></form></aside>
+<aside class="drawer" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true"><div class="dh"><h3 id="dt">Корзина <em id="dn"></em></h3><button type="button" id="dx" aria-label="Закрыть корзину">×</button></div><div class="dl" id="cl"></div><div class="os" id="os" hidden></div>
+<form class="df" id="of" novalidate><div id="ct"></div><div class="two"><input id="fn" placeholder="Ваше имя" autocomplete="name" aria-label="Имя"><input id="fp" type="tel" placeholder="Телефон *" autocomplete="tel" aria-label="Телефон" required></div><input id="fe" type="email" placeholder="E-mail для ответа (необязательно)" autocomplete="email" aria-label="E-mail"><div class="deliv" role="group" aria-label="Способ получения"><button type="button" data-d="pickup" aria-pressed="true">Самовывоз</button><button type="button" data-d="delivery" aria-pressed="false">Доставка</button></div><textarea id="fc" rows="2" placeholder="Комментарий: адрес доставки, резка, реквизиты" aria-label="Комментарий"></textarea><input class="hp" id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="msg" role="status"></p><button class="btn send" type="submit" id="so">Оформить заказ</button><div class="alt"><button class="btn" type="button" id="wa">WhatsApp</button><button class="btn" type="button" id="tg">Telegram</button><button class="btn" type="button" id="cp">Копировать</button></div></form></aside>
 <div class="ck" id="ck" role="region" aria-label="Уведомление о cookies"><span>Сайт может использовать cookies и локальное хранилище браузера, например для сохранения корзины. Оставаясь на сайте, вы соглашаетесь с этим.</span><button class="btn" type="button" id="cko">Понятно</button></div>
 <div class="adm" id="ad" role="dialog" aria-modal="true" aria-labelledby="adt" hidden>
-<div class="adm-h"><h3 id="adt">Админ-панель</h3><div class="adm-tabs" role="group"><button type="button" data-t="n" aria-pressed="true">Оповещение</button><button type="button" data-t="c" aria-pressed="false">Каталог</button></div><button type="button" id="adx" aria-label="Закрыть админ-панель">×</button></div>
+<div class="adm-h"><h3 id="adt">Админ-панель</h3><div class="adm-tabs" role="group"><button type="button" data-t="n" aria-pressed="true">Оповещение</button><button type="button" data-t="c" aria-pressed="false">Каталог</button><button type="button" data-t="o" aria-pressed="false">Заказы <span class="obdg" id="obdg" hidden></span></button></div><button type="button" id="adx" aria-label="Закрыть админ-панель">×</button></div>
 <div class="adm-b"><section id="tn"><h4>Красная строка вверху сайта</h4><p class="hint2">Используйте, например, когда база не работает. Строка видна всем посетителям на каждой странице.</p>
 <label class="sw"><input type="checkbox" id="ne"><span>Показывать оповещение</span></label>
 <label class="fl">Текст оповещения<textarea id="nx" rows="3" maxlength="300" placeholder="Например: Металлобаза сегодня не работает. Звоните: +7 (928) 778-46-38"></textarea></label>
 <button type="button" class="btn s k" id="npz">Шаблон: база не работает</button>
 <p class="hint2" style="margin-top:18px">Предпросмотр</p><div class="notice pv" id="npv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span id="npt"></span></div></section>
-<section id="tc" hidden><div class="atools"><input class="sq" id="as2" type="search" placeholder="Поиск по названию" aria-label="Поиск"><select id="af2" aria-label="Категория"></select><button type="button" class="btn s" id="aadd">+ Добавить позицию</button></div><p class="hint2" id="acnt"></p><div id="al"></div></section></div>
+<section id="tc" hidden><div class="atools"><input class="sq" id="as2" type="search" placeholder="Поиск по названию" aria-label="Поиск"><select id="af2" aria-label="Категория"></select><button type="button" class="btn s" id="aadd">+ Добавить позицию</button></div><p class="hint2" id="acnt"></p><div id="al"></div></section>
+<section id="to" hidden><div class="obanner" id="obanner" hidden></div><div class="otools"><p class="hint2" id="ocnt" style="margin:0"></p><button type="button" class="btn s" id="oref">Обновить заказы</button></div><div id="ol"></div></section></div>
 <div class="adm-f"><span id="ast" role="status"></span><button type="button" class="btn s" id="alo">Выйти</button><button type="button" class="btn s" id="ars">Сбросить правки</button><button type="button" class="btn s k" id="asv">Сохранить и опубликовать</button></div>
 <datalist id="ul"><option value="м"><option value="шт."><option value="т"><option value="кг"><option value="лист"></datalist></div>
 <div class="lgw" id="lg" role="dialog" aria-modal="true" aria-labelledby="lgt" hidden><form class="lgb" id="lgf" novalidate><h3 id="lgt">Вход в админ-панель</h3><input type="password" id="lp1" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password">
@@ -232,28 +244,56 @@ function render(){
 ch.onclick=e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;render()}};
 $('#sq').oninput=e=>{q=e.target.value;if(q)cat='all';render()};
 function save(){SS('dmk_cart2',JSON.stringify(cart))}
+function resetSuccess(){$('#os').hidden=true;$('#cl').hidden=false}
 function drawCart(){
  const ids=Object.keys(cart).filter(i=>by(i)),n=ids.length;let sum=0,free=0;
  $('#cc').textContent=n||'';$('#cc').dataset.n=n;
  $('#cl').innerHTML=n?ids.map(i=>{const p=by(i),s=(p.price||0)*cart[i];p.price?sum+=s:free++;return `<div class="it"><div class="ih"><b>${esc(p.name)}</b><button type="button" class="x" data-r="${i}" aria-label="Удалить позицию">×</button></div><div class="ib"><div class="qw"><div class="q"><button type="button" data-m="${i}" aria-label="Меньше">−</button><input type="number" min="1" value="${cart[i]}" data-v="${i}" aria-label="Количество"><button type="button" data-p="${i}" aria-label="Больше">+</button></div><span class="u">${esc(p.unit)}</span></div><div class="sm">${p.price?f(s)+' ₽':'по запросу'}${p.price?'<small>'+f(p.price)+' ₽ за '+esc(p.unit)+'</small>':''}</div></div></div>`}).join(''):'<div class="ec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h3l2.5 11h10l2-8H7"/><circle cx="10" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><p>Корзина пока пуста</p><small>Добавьте позиции из каталога</small></div>';
  $('#dn').textContent=n||'';
  $('#ct').innerHTML=n?`<div class="tot"><span>Итого</span><b>${f(sum)} ₽</b></div><p class="tnote">Предварительная сумма${free?', без позиций «по запросу»':''}. Стоимость и наличие подтвердит менеджер.</p>`:'';
- $('#of').style.display=n?'':'none'}
-function openC(o){$('#dr').classList.toggle('on',o);$('#ov').classList.toggle('on',o);$('#dr').setAttribute('aria-hidden',!o);if(o){drawCart();$('#dx').focus()}else $('#cb').focus()}
-function add(i,qn){cart[i]=(cart[i]||0)+Math.max(1,parseInt(qn)||1);save();drawCart()}
+ if($('#os').hidden)$('#of').style.display=n?'':'none';else $('#of').style.display='none'}
+function openC(o){$('#dr').classList.toggle('on',o);$('#ov').classList.toggle('on',o);$('#dr').setAttribute('aria-hidden',!o);if(o){if(Object.keys(cart).filter(i=>by(i)).length)resetSuccess();drawCart();$('#dx').focus()}else{resetSuccess();$('#cb').focus()}}
+function add(i,qn){resetSuccess();cart[i]=(cart[i]||0)+Math.max(1,parseInt(qn)||1);save();drawCart()}
 rw.onclick=e=>{const a=e.target.closest('[data-a]'),b=e.target.closest('[data-qo]');if(a&&!a.disabled){add(a.dataset.a,$('#n_'+a.dataset.a).value);a.textContent='Добавлено ✓';setTimeout(()=>a.textContent='В корзину',1200)}if(b){add(b.dataset.qo,$('#n_'+b.dataset.qo).value);openC(true)}};
 $('#cl').onclick=e=>{const t=e.target;let i;if(i=t.dataset.p)cart[i]++;else if(i=t.dataset.m)cart[i]=Math.max(1,cart[i]-1);else if(i=t.dataset.r)delete cart[i];else return;save();drawCart()};
 $('#cl').onchange=e=>{const i=e.target.dataset.v;if(i){cart[i]=Math.max(1,parseInt(e.target.value)||1);save();drawCart()}};
 $('#cb').onclick=()=>openC(true);$('#dx').onclick=$('#ov').onclick=()=>openC(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dr').classList.contains('on'))openC(false)});
+let deliv='pickup';
+document.querySelectorAll('.deliv button').forEach(b=>b.onclick=()=>{deliv=b.dataset.d;document.querySelectorAll('.deliv button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function msg(){const ids=Object.keys(cart).filter(i=>by(i));let s=0;const L=ids.map((i,k)=>{const p=by(i),t=(p.price||0)*cart[i];s+=t;return `${k+1}. ${p.name} — ${cart[i]} ${p.unit}${p.price?' × '+f(p.price)+' ₽ = '+f(t)+' ₽':' (цена по запросу)'}`});
- return `Заявка с сайта ДМК\nИмя: ${$('#fn').value||'—'}\nТелефон: ${$('#fp').value}\n\n${L.join('\n')}\n\nПредварительно: ${f(s)} ₽\nКомментарий: ${$('#fc').value||'—'}`}
-function ok(){const m=$('#msg');if(!Object.keys(cart).filter(i=>by(i)).length){m.textContent='Корзина пуста.';return false}if($('#fp').value.replace(/\D/g,'').length<10){m.textContent='Укажите телефон, чтобы менеджер мог связаться с вами.';$('#fp').focus();return false}m.textContent='';return true}
+ const em=$('#fe').value.trim();
+ return `Заявка с сайта ДМК\nИмя: ${$('#fn').value.trim()||'—'}\nТелефон: ${$('#fp').value.trim()}${em?'\nE-mail: '+em:''}\nПолучение: ${deliv==='delivery'?'Доставка':'Самовывоз'}\n\n${L.join('\n')}\n\nПредварительно: ${f(s)} ₽\nКомментарий: ${$('#fc').value.trim()||'—'}`}
+function setMsg(t,cls){const m=$('#msg');m.textContent=t||'';m.className=cls||''}
+function ok(){if(!Object.keys(cart).filter(i=>by(i)).length){setMsg('Корзина пуста.','err');return false}if($('#fp').value.replace(/\D/g,'').length<10){setMsg('Укажите телефон, чтобы менеджер мог связаться с вами.','err');$('#fp').focus();return false}const em=$('#fe').value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){setMsg('Проверьте корректность e-mail адреса.','err');$('#fe').focus();return false}setMsg('');return true}
 const cpy=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>1,()=>0):Promise.resolve(0);
+let ordBusy=false;
+$('#of').onsubmit=async e=>{
+ e.preventDefault();
+ if(ordBusy||!ok())return;
+ const ids=Object.keys(cart).filter(i=>by(i));
+ const items=ids.map(i=>{const p=by(i);return {id:p.id,name:p.name,qty:cart[i],price:p.price,unit:p.unit}});
+ const phone=$('#fp').value.trim();
+ ordBusy=true;$('#so').disabled=true;$('#so').textContent='Отправляем заявку…';setMsg('');
+ try{
+  const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#fn').value.trim(),phone,email:$('#fe').value.trim(),delivery:deliv,comment:$('#fc').value.trim(),website:$('#fw').value,items})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.ok){
+   cart={};save();$('#fc').value='';$('#fw').value='';setMsg('');
+   $('#cl').hidden=true;$('#of').style.display='none';
+   $('#os').innerHTML=`<div class="os-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></div><h4>Заявка оформлена</h4><div class="os-id">№ ${esc(d.id)}</div><p>Мы приняли заказ${d.total?' на сумму '+f(d.total)+' ₽':''}. Менеджер свяжется с вами по номеру <b>${esc(phone)}</b> в ближайшее время.</p><button type="button" class="btn k" id="osb">Продолжить покупки</button>`;
+   $('#os').hidden=false;$('#osb').onclick=()=>openC(false);drawCart();
+  }else if(r.status===429){setMsg('Слишком много заявок. Подождите 15 минут или свяжитесь с нами по телефону / WhatsApp.','err')}
+  else if(d.error==='invalid_phone'){setMsg('Укажите корректный номер телефона.','err');$('#fp').focus()}
+  else if(d.error==='invalid_email'){setMsg('Проверьте корректность e-mail адреса.','err');$('#fe').focus()}
+  else if(d.error==='empty_cart'){setMsg('Корзина пуста.','err')}
+  else{setMsg('Не удалось отправить заявку через сайт. Попробуйте WhatsApp или позвоните нам.','err')}
+ }catch(err){setMsg('Нет связи с сервером. Отправьте заказ в WhatsApp или позвоните нам.','err')}
+ ordBusy=false;$('#so').disabled=false;$('#so').textContent='Оформить заказ';
+};
 $('#wa').onclick=()=>ok()&&open('https://wa.me/79287784638?text='+encodeURIComponent(msg()),'_blank','noopener');
-$('#tg').onclick=()=>{if(!ok())return;cpy(msg()).then(r=>{$('#msg').textContent=r?'Текст заявки скопирован. Вставьте его в открывшийся чат Telegram.':'Откройте чат и отправьте заявку вручную.';open('https://t.me/+79054308282','_blank','noopener')})};
-$('#ml').onclick=()=>ok()&&(location.href='mailto:dmk.nikonorov@yandex.ru?subject='+encodeURIComponent('Заявка с сайта ДМК')+'&body='+encodeURIComponent(msg()));
-$('#cp').onclick=()=>ok()&&cpy(msg()).then(r=>$('#msg').textContent=r?'Заявка скопирована в буфер обмена.':'Не удалось скопировать.');
+$('#tg').onclick=()=>{if(!ok())return;cpy(msg()).then(r=>{setMsg(r?'Текст заявки скопирован. Вставьте его в открывшийся чат Telegram.':'Откройте чат и отправьте заявку вручную.','ok');open('https://t.me/+79054308282','_blank','noopener')})};
+$('#cp').onclick=()=>ok()&&cpy(msg()).then(r=>setMsg(r?'Заявка скопирована в буфер обмена.':'Не удалось скопировать.',r?'ok':'err'));
 function showCat(o){$('#cbody').hidden=!o;const b=$('#ct2');b.setAttribute('aria-expanded',o);b.textContent=o?'Скрыть каталог':'Открыть каталог'}
 $('#ct2').onclick=()=>showCat($('#cbody').hidden);
 document.querySelectorAll('a[href="#catalog"]').forEach(a=>a.addEventListener('click',()=>showCat(true)));
@@ -266,7 +306,7 @@ render();drawCart();
 async function loadRemote(){try{const r=await fetch('/api/data',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(d&&d.saved&&Array.isArray(d.items)){ST.items=d.items;ST.notice=d.notice||{on:false,text:''};setNotice();render();drawCart()}}catch(e){}}
 loadRemote();
 const clone=o=>JSON.parse(JSON.stringify(o)),api=(p,o)=>fetch('/api/'+p,Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},o||{}));
-let W=null,dirty=false,busy=false;
+let W=null,dirty=false,busy=false,ORD=[];
 const ast=t=>{$('#ast').textContent=t||''},setDirty=d=>{dirty=d;ast(d?'Есть несохранённые изменения':'')};
 function nPrev(){const t=(W.notice.text||'').trim();$('#npt').textContent=t||'Текст оповещения';$('#npv').style.opacity=W.notice.on?1:.45}
 function buildN(){$('#ne').checked=!!W.notice.on;$('#nx').value=W.notice.text||'';nPrev()}
@@ -274,11 +314,52 @@ function buildC(){const sel=$('#af2');if(!sel.options.length)sel.innerHTML=CATS.
  const s=$('#as2').value.toLowerCase().trim(),c=sel.value,L=W.items.filter(p=>(c==='all'||p.cat===c)&&(!s||(p.name+' '+p.desc).toLowerCase().includes(s)||!p.name));
  $('#acnt').textContent='Позиций: '+L.length+' из '+W.items.length;
  $('#al').innerHTML=L.map(p=>`<div class="ac" data-id="${p.id}"><label class="fl c6">Название<input data-f="name" value="${esc(p.name)}"></label><label class="fl c6">Описание / параметры<input data-f="desc" value="${esc(p.desc)}"></label><label class="fl c3">Категория<select data-f="cat">${CATS.slice(1).map(k=>`<option value="${k[0]}"${k[0]===p.cat?' selected':''}>${k[1]}</option>`).join('')}</select></label><label class="fl c2">Цена, ₽<input data-f="price" type="number" min="0" step="any" inputmode="decimal" value="${p.price||''}" placeholder="по запросу"></label><label class="fl c2">Ед. изм.<input data-f="unit" list="ul" value="${esc(p.unit)}"></label><label class="fl c3">Наличие<select data-f="stock"><option value=""${!p.stock?' selected':''}>Не указано</option><option value="in"${p.stock==='in'?' selected':''}>В наличии</option><option value="order"${p.stock==='order'?' selected':''}>Под заказ</option><option value="out"${p.stock==='out'?' selected':''}>Нет в наличии</option></select></label><button type="button" class="del c2" data-del="${p.id}">Удалить</button></div>`).join('')}
-function adOpen(){if(!W){W=clone(ST);if(!W.notice)W.notice={on:false,text:''}}buildN();buildC();$('#ad').hidden=false;document.body.style.overflow='hidden'}
+const ORD_ST={new:'Новый',done:'Выполнен',cancel:'Отменён'};
+function fmtDt(iso){try{return new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(iso))}catch(e){return iso||''}}
+function renderOrders(){
+ const nNew=ORD.filter(o=>o.status==='new').length,bdg=$('#obdg');
+ bdg.textContent=nNew;bdg.hidden=!nNew;
+ $('#ocnt').textContent='Всего заказов: '+ORD.length+(nNew?' (новых: '+nNew+')':'');
+ $('#ol').innerHTML=ORD.length?ORD.map(o=>{
+  const st=ORD_ST[o.status]?o.status:'new',dl=o.delivery==='delivery'?'Доставка':'Самовывоз',tel='tel:'+String(o.phone||'').replace(/[^\d+]/g,'');
+  return `<div class="oc" data-oid="${esc(o.id)}"><div class="oc-h"><b>${esc(o.id)}</b><div class="oc-meta"><span>${esc(fmtDt(o.created))}</span><span class="ost ost-${st}">${ORD_ST[st]}</span><span class="omail${o.mailSent?'':' no'}">${o.mailSent?'Письмо отправлено':'Письмо не отправлено'}</span></div></div><div class="oc-cl"><span><b>Клиент:</b> ${esc(o.name||'Не указано')} · <a href="${esc(tel)}">${esc(o.phone)}</a>${o.email?' · <a href="mailto:'+esc(o.email)+'">'+esc(o.email)+'</a>':''}</span><span><b>Получение:</b> ${dl}${o.comment?' · <b>Комментарий:</b> '+esc(o.comment):''}</span></div><ul class="oitems">${(o.items||[]).map(it=>`<li><span>${esc(it.name)} — ${it.qty} ${esc(it.unit)}</span><b>${it.subtotal?f(it.subtotal)+' ₽':'по запросу'}</b></li>`).join('')}</ul><div class="otot">Итого: ${o.total?f(o.total)+' ₽':'по запросу'}${o.hasQuoteItems?' (без позиций по запросу)':''}</div><div class="oact">${st!=='new'?`<button type="button" class="btn s" data-ost="new" data-oid="${esc(o.id)}">В новые</button>`:''}${st!=='done'?`<button type="button" class="btn s k" data-ost="done" data-oid="${esc(o.id)}">Выполнен</button>`:''}${st!=='cancel'?`<button type="button" class="btn s" data-ost="cancel" data-oid="${esc(o.id)}">Отменён</button>`:''}<button type="button" class="odel" data-odel="${esc(o.id)}">Удалить</button></div></div>`;
+ }).join(''):'<p class="hint2">Заказов пока нет.</p>';
+}
+async function loadOrders(){
+ $('#ocnt').textContent='Загрузка заказов…';
+ try{
+  const r=await api('orders');
+  if(r.status===401){ast('Сессия истекла. Войдите снова.');adClose();lgShow();return}
+  if(!r.ok){$('#ocnt').textContent='Не удалось загрузить заказы (код '+r.status+')';return}
+  const d=await r.json();ORD=Array.isArray(d.orders)?d.orders:[];
+  const bn=$('#obanner');bn.hidden=false;
+  if(d.email_configured){bn.className='obanner ok';bn.textContent='Уведомления на почту включены ('+d.email_provider+'): заявки приходят на '+d.order_email+'.'}
+  else{bn.className='obanner';bn.innerHTML='<b>Отправка писем не настроена:</b> заказы сохраняются здесь, но не уходят на почту. Добавьте секрет <code>RESEND_API_KEY</code> (или <code>BREVO_API_KEY</code>) в настройках Worker в Cloudflare (см. README).'}
+  renderOrders();
+ }catch(e){$('#ocnt').textContent='Нет связи с сервером.'}
+}
+function adOpen(){if(!W){W=clone(ST);if(!W.notice)W.notice={on:false,text:''}}buildN();buildC();loadOrders();$('#ad').hidden=false;document.body.style.overflow='hidden'}
 function adClose(){$('#ad').hidden=true;document.body.style.overflow=''}
 $('#adx').onclick=adClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lg').hidden)$('#lg').hidden=true;else if(!$('#ad').hidden)adClose()}});
-document.querySelectorAll('.adm-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.adm-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#tn').hidden=b.dataset.t!=='n';$('#tc').hidden=b.dataset.t!=='c'});
+document.querySelectorAll('.adm-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.adm-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const t=b.dataset.t;$('#tn').hidden=t!=='n';$('#tc').hidden=t!=='c';$('#to').hidden=t!=='o';if(t==='o')loadOrders()});
+$('#oref').onclick=loadOrders;
+$('#ol').onclick=async e=>{
+ const stBtn=e.target.closest('[data-ost]'),delBtn=e.target.closest('[data-odel]');
+ if(stBtn){
+  stBtn.disabled=true;
+  try{const r=await api('orders/status',{method:'POST',body:JSON.stringify({id:stBtn.dataset.oid,status:stBtn.dataset.ost})});
+   if(r.status===401){ast('Сессия истекла. Войдите снова.');adClose();lgShow();return}
+   if(r.ok){const d=await r.json();const i=ORD.findIndex(x=>x.id===d.order.id);if(i!==-1)ORD[i]=d.order;renderOrders()}}catch(err){}
+  stBtn.disabled=false;
+ }
+ if(delBtn&&confirm('Удалить заказ '+delBtn.dataset.odel+'?')){
+  delBtn.disabled=true;
+  try{const r=await api('orders/delete',{method:'POST',body:JSON.stringify({id:delBtn.dataset.odel})});
+   if(r.status===401){ast('Сессия истекла. Войдите снова.');adClose();lgShow();return}
+   if(r.ok){ORD=ORD.filter(x=>x.id!==delBtn.dataset.odel);renderOrders()}}catch(err){}
+ }
+};
 $('#ne').onchange=e=>{W.notice.on=e.target.checked;nPrev();setDirty(true)};
 $('#nx').oninput=e=>{W.notice.text=e.target.value;nPrev();setDirty(true)};
 $('#npz').onclick=()=>{W.notice.text='Металлобаза временно не работает. Звоните: +7 (928) 778-46-38.';W.notice.on=true;buildN();setDirty(true)};
