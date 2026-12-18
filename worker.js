@@ -270,6 +270,8 @@ function clean(d) {
     if (!id || seen.has(id)) id = 'p' + Math.random().toString(36).slice(2, 10);
     seen.add(id);
     const price = Number(p.price);
+    const stock = STOCK.includes(p.stock) ? p.stock : '';
+    const qty = Number(p.qty);
     items.push({
       id,
       cat: CATS.includes(p.cat) ? p.cat : 'arm',
@@ -277,7 +279,8 @@ function clean(d) {
       desc: String(p.desc || '').trim().slice(0, 500),
       price: price > 0 && price < 1e9 ? Math.round(price * 100) / 100 : null,
       unit: String(p.unit || '').trim().slice(0, 12) || 'шт.',
-      stock: STOCK.includes(p.stock) ? p.stock : '',
+      stock,
+      qty: stock === 'in' && qty > 0 && qty < 1e9 ? Math.round(qty * 100) / 100 : null,
     });
   }
   const n = d.notice || {};
@@ -349,6 +352,7 @@ async function api(request, env, url) {
 
     const delivery = body.delivery === 'delivery' ? 'delivery' : 'pickup';
     const comment = String(body.comment || '').trim().slice(0, 500);
+    if (body.consent !== true) return json({ error: 'consent_required' }, 400);
 
     if (!Array.isArray(body.items) || body.items.length === 0 || body.items.length > 100) {
       return json({ error: 'empty_cart' }, 400);
@@ -412,6 +416,7 @@ async function api(request, env, url) {
       email,
       delivery,
       comment,
+      consent: true,
       items,
       total: Math.round(total * 100) / 100,
       hasQuoteItems,
